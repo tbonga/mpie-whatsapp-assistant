@@ -4,7 +4,7 @@ const sessions = new Map();
 
 const copy = {
   fr: {
-    welcome: "👋 Bienvenue sur MPIE !\n\nJe suis l’assistant virtuel du projet MPIE. Je peux répondre à vos questions générales et vous orienter vers la plateforme officielle.\n\nChoisissez votre langue :\n1️⃣ Français\n2️⃣ English",
+    welcome: "👋 Bienvenue sur MPIE Assistance !\n\nJe suis l’assistant virtuel du projet MPIE. Je peux répondre à vos questions générales et vous orienter vers la plateforme officielle.\n\nChoisissez votre langue :\n1️⃣ Français\n2️⃣ English",
     menu: "Que souhaitez-vous savoir ?\n\n1️⃣ Vérifier le statut d’un IMEI\n2️⃣ Consulter les questions fréquentes\n3️⃣ Comprendre le projet MPIE\n4️⃣ Contacter l’assistance\n5️⃣ Changer de langue\n\nTapez MENU à tout moment pour revenir ici.",
     imei: `📱 Pour vérifier le statut de votre téléphone, utilisez la plateforme officielle MPIE :\n${SITE}\n\nPour trouver votre IMEI, composez *#06# sur votre téléphone. La vérification en ligne est gratuite.`,
     objective: "Le projet MPIE permet de sécuriser les recettes de l’État découlant de l’importation des téléphones.",
@@ -14,7 +14,7 @@ const copy = {
     language: "Langue sélectionnée : français.\n\n" 
   },
   en: {
-    welcome: "👋 Welcome to MPIE!\n\nI am the virtual assistant for the MPIE project. I can answer general questions and direct you to the official platform.\n\nChoose your language:\n1️⃣ Français\n2️⃣ English",
+    welcome: "👋 Welcome to MPIE assistance!\n\nI am the virtual assistant for the MPIE project. I can answer general questions and direct you to the official platform.\n\nChoose your language:\n1️⃣ Français\n2️⃣ English",
     menu: "What would you like to know?\n\n1️⃣ Check an IMEI status\n2️⃣ View frequently asked questions\n3️⃣ Learn about the MPIE project\n4️⃣ Contact support\n5️⃣ Change language\n\nType MENU at any time to return here.",
     imei: `📱 To check your phone's status, use the official MPIE platform:\n${SITE}\n\nTo find your IMEI, dial *#06# on your phone. Online verification is free.`,
     objective: "The MPIE project aims to secure State revenue arising from the importation of phones.",
