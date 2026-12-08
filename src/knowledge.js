@@ -5,7 +5,7 @@ const FAQ = [
     id: "free",
     keywords: ["gratuit", "payant", "payer", "cout", "coût", "prix", "free", "pay", "cost", "price"],
     frQ: "La vérification du statut douanier est-elle payante ?",
-    frA: "Non, l’outil de vérification en ligne est gratuit.",
+    frA: "Non, l’outil de vérification en ligne est 100% gratuit.",
     enQ: "Is checking a phone's customs status free?",
     enA: "Yes. The online verification tool is free."
   },
