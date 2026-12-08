@@ -120,9 +120,80 @@ const FAQ = [
     frA: "C’est un téléphone capable d’accueillir deux ou plusieurs cartes SIMs. Les droits et taxes douanières ne dépendent pas de cet aspect, mais uniquement de la valeur taxable du téléphone.",
     enQ: "What is a dual-SIM or multi-SIM phone?",
     enA: "It is a phone capable of accommodating two or more SIM cards. Customs duties and taxes do not depend on this feature, but solely on the taxable value of the phone."
+  },
+  {
+    id: "existing_phones",
+    keywords: ["en cours d usage", "avant le lancement", "amnistie fiscale", "seront ils deconnectes", "already in use", "before the project launch", "tax amnesty", "be disconnected", "Les téléphones en cours d'usage seront ils déconnectés au lancement du projet ?", "Will phones already in use be disconnected when the project is launched?"],
+    frQ: "Les téléphones en cours d'usage seront ils déconnectés au lancement du projet ?",
+    frA: "Non, tout téléphone ayant été actif au moins 1 fois avant le lancement du projet sera considéré comme ayant été légalement importé; il bénéficie de l’amnistie fiscale.",
+    enQ: "Will phones already in use be disconnected when the project is launched?",
+    enA: "No, any phone that was active at least once before the project launch will be considered legally imported; it benefits from tax amnesty."
+  },
+  {
+    id: "declare_import",
+    keywords: ["comment declarer des telephones", "souhaite importer", "gros importateur", "manifeste", "declaration modele simplifiee", "how to declare phones", "wish to import", "large importer", "manifest", "simplified declaration", "Comment déclarer des téléphones que l’on souhaite importer ?", "How do you declare phones you wish to import?"],
+    frQ: "Comment déclarer des téléphones que l’on souhaite importer ?",
+    frA: "Si vous disposez de plus de 10 téléphones (Gros Importateur), vous devez télécharger les IMEI sur votre manifeste et celui ci sera téléchargé automatique sur l’interface CAMCIS ;\nSi vous possédez moins de 10 téléphones vous avez le choix entre l’application en ligne et vous rapprocher d’un bureau de douane le plus proche et obtenir une déclaration modèle simplifiée MCT.",
+    enQ: "How do you declare phones you wish to import?",
+    enA: "If you have more than 10 phones (large importer), you must upload the IMEIs to your manifest, which will automatically be uploaded to the CAMCIS interface.\nIf you have fewer than 10 phones, you can use the online application or visit the nearest customs office to obtain a simplified MCT declaration."
+  },
+  {
+    id: "pay_import_duties",
+    keywords: ["comment payer les droits", "apres une declaration", "mode de paiement autorise", "how to pay customs", "how do you pay customs", "pay customs duties and taxes", "after an import declaration", "authorized payment method", "Comment payer les droits de taxes de douanes après une déclaration d’importation ?", "How do you pay customs duties and taxes after an import declaration?"],
+    frQ: "Comment payer les droits de taxes de douanes après une déclaration d’importation ?",
+    frA: "Pour payer vos droits de douane après une déclaration d’importation, vous pouvez utiliser n’importe quel mode de paiement autorisé.",
+    enQ: "How do you pay customs duties and taxes after an import declaration?",
+    enA: "To pay your customs duties after an import declaration, you can use any authorized payment method."
+  },
+  {
+    id: "declare_before_arrival",
+    keywords: ["avant son arrivee", "avant d arriver", "declarer son telephone avant", "before arriving", "before arrival", "before entering the country", "declare their phone before", "Un utilisateur peut-il déclarer son téléphone avant son arrivée sur le territoire ?", "Can a user declare their phone before arriving in the country?"],
+    frQ: "Un utilisateur peut-il déclarer son téléphone avant son arrivée sur le territoire ?",
+    frA: "Oui",
+    enQ: "Can a user declare their phone before arriving in the country?",
+    enA: "Yes."
+  },
+  {
+    id: "wifi_only",
+    keywords: ["uniquement avec le wifi", "sans l avoir enregistre", "wifi sans", "wifi uniquement", "wi fi only", "only use wi fi", "without registering", "without having registered", "L’utilisateur peut-il utiliser son téléphone uniquement avec le wifi sans l'avoir enregistré ?", "Can a user use their phone only with Wi-Fi without registering it?"],
+    frQ: "L’utilisateur peut-il utiliser son téléphone uniquement avec le wifi sans l'avoir enregistré ?",
+    frA: "Oui il peut utiliser les wifi payants ou gratuits des hôtels et restaurants. Le non-dédouanement d’un téléphone l’empêche de se connecter aux réseaux mobiles nationaux.",
+    enQ: "Can a user use their phone only with Wi-Fi without registering it?",
+    enA: "Yes, they can use paid or free Wi-Fi at hotels and restaurants. Failure to clear a phone through customs prevents it from connecting to national mobile networks."
+  },
+  {
+    id: "used_new_value",
+    keywords: ["telephone usage", "usage ou neuf", "valeur lors de l enregistrement", "telephone d occasion", "valeurs administratives", "used or new", "new or second hand", "value when registering", "administrative values", "Un téléphone usagé ou neuf, comment considérer sa valeur lors de l'enregistrement?", "How is the value of a used or new phone determined when registering it?"],
+    frQ: "Un téléphone usagé ou neuf, comment considérer sa valeur lors de l'enregistrement?",
+    frA: "L’état du téléphone (neuf ou d’occasion) n’est pas détectable à partir de son IMEI. Neuf ou d’occasion, les droits de taxes de douane ne sont pas les valeurs réelles du téléphone, ce sont les valeurs administratives qui sont bien moins couteuses par rapport aux valeurs des téléphones sur le marché.",
+    enQ: "How is the value of a used or new phone determined when registering it?",
+    enA: "The condition of the phone (new or second-hand) cannot be determined from its IMEI. Whether new or second-hand, customs duties and taxes are based on administrative values rather than the actual value of the phone. These administrative values are much lower than market values."
+  },
+  {
+    id: "declaration_limit",
+    keywords: ["combien de terminaux mobiles", "combien de telephones", "peut il declarer", "nombre maximum de telephones", "how many mobile devices", "how many phones", "can a user declare", "declaration limit", "Combien de terminaux mobiles un utilisateur peut-il déclarer ?", "How many mobile devices can a user declare?"],
+    frQ: "Combien de terminaux mobiles un utilisateur peut-il déclarer ?",
+    frA: "Pas de limitation.",
+    enQ: "How many mobile devices can a user declare?",
+    enA: "There is no limit."
+  },
+  {
+    id: "unblock_delay",
+    keywords: ["combien de temps apres", "effectivement debloque", "delai de deblocage", "telephone bloque est regularise", "how long after", "actually be unblocked", "unblocking delay", "blocked phone is regularized", "Lorsqu’un téléphone bloqué est régularisé, combien de temps après sera-t-il effectivement débloqué ?", "When a blocked phone is regularized, how long after will it actually be unblocked?"],
+    frQ: "Lorsqu’un téléphone bloqué est régularisé, combien de temps après sera-t-il effectivement débloqué ?",
+    frA: "Au plus tard 24h.",
+    enQ: "When a blocked phone is regularized, how long after will it actually be unblocked?",
+    enA: "Within 24 hours at the latest."
+  },
+  {
+    id: "imei_modification",
+    keywords: ["modifier son imei", "modification de son imei", "echapper aux controles", "changer imei", "modify their imei", "change imei", "evade customs checks", "imei modification", "Un utilisateur peut-il modifier son IMEI pour échapper aux contrôles de la douane ?", "Can a user modify their IMEI to evade customs checks?"],
+    frQ: "Un utilisateur peut-il modifier son IMEI pour échapper aux contrôles de la douane ?",
+    frA: "La modification de son IMEI est illégale. L’utilisateur qui la pratique s’expose à une amende, voire à l’emprisonnement",
+    enQ: "Can a user modify their IMEI to evade customs checks?",
+    enA: "Modifying an IMEI is illegal. A user who does so faces a fine or even imprisonment."
   }
 ];
-
 function normalize(value = "") {
   return value.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[’']/g, " ").replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
