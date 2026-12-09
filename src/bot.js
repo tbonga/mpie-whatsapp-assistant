@@ -31,8 +31,13 @@ const copy = {
 };
 
 function getSession(from) {
-  if (!sessions.has(from)) {
-    sessions.set(from, { lang: null, greeted: false, pendingHuman: false });
+	  if (!sessions.has(from)) {
+		sessions.set(from, {
+	  lang: null,
+	  greeted: false,
+	  pendingHuman: false,
+	  awaitingFaqChoice: false
+	});
   }
   return sessions.get(from);
 }
@@ -99,7 +104,34 @@ function processMessage(from, text) {
     }
   }
 
-  if (isMenu(t)) return { text: copy[lang].menu, handoff: false };
+	  if (isMenu(t)) {
+	  s.awaitingFaqChoice = false;
+	  return { text: copy[lang].menu, handoff: false };
+	}
+
+	// Sélection d'une question par son numéro
+	if (s.awaitingFaqChoice && /^\d+$/.test(t)) {
+	  const number = Number(t);
+
+	  if (number >= 1 && number <= FAQ.length) {
+		s.awaitingFaqChoice = false;
+		const faq = FAQ[number - 1];
+
+		return {
+		  text: lang === "en"
+			? `${faq.enQ}\n\n${faq.enA}`
+			: `${faq.frQ}\n\n${faq.frA}`,
+		  handoff: false
+		};
+	  }
+
+	  return {
+		text: lang === "en"
+		  ? `Please choose a number between 1 and ${FAQ.length}.`
+		  : `Veuillez choisir un numéro entre 1 et ${FAQ.length}.`,
+		handoff: false
+	  };
+	}
 
   if (["5", "langue", "language", "changer langue", "change language"].includes(t)) {
     s.lang = null;
@@ -111,7 +143,8 @@ function processMessage(from, text) {
   }
 
   if (["2", "faq", "questions frequentes", "questions fréquentes", "frequently asked questions"].includes(t)) {
-    return { text: copy[lang].faqList, handoff: false };
+	  s.awaitingFaqChoice = true;
+	  return { text: copy[lang].faqList, handoff: false };
   }
 
   if (["3", "objectif", "about", "about mpie", "project", "projet"].includes(t)) {
