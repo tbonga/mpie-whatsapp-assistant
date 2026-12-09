@@ -114,7 +114,7 @@ function processMessage(from, text) {
 	  const number = Number(t);
 
 	  if (number >= 1 && number <= FAQ.length) {
-		s.awaitingFaqChoice = false;
+		s.awaitingFaqChoice = true;
 		const faq = FAQ[number - 1];
 
 		return {
@@ -142,10 +142,13 @@ function processMessage(from, text) {
     return { text: copy[lang].imei, handoff: false };
   }
 
-  if (["2", "faq", "questions frequentes", "questions fréquentes", "frequently asked questions"].includes(t)) {
+	if (["2", "faq", "questions frequentes", "questions fréquentes", "frequently asked questions"].includes(t)) {
 	  s.awaitingFaqChoice = true;
-	  return { text: copy[lang].faqList, handoff: false };
-  }
+	  return {
+		text: copy[lang].faqList + "\n\nTapez le numéro d'une question pour obtenir sa réponse. Vous pouvez en consulter plusieurs à la suite. Tapez MENU pour revenir au menu principal.",
+		handoff: false
+	  };
+	}
 
   if (["3", "objectif", "about", "about mpie", "project", "projet"].includes(t)) {
     return { text: copy[lang].objective, handoff: false };
