@@ -6,25 +6,25 @@ const sessions = new Map();
 const copy = {
   fr: {
     welcome: "👋 Bienvenue sur MPIE !\n\nJe suis l’assistant virtuel du projet MPIE. Je peux répondre à vos questions générales et vous orienter vers la plateforme officielle.\n\nChoisissez votre langue :\n1️⃣ Français\n2️⃣ English",
-    menu: "Que souhaitez-vous savoir ?\n\n1️⃣ Vérifier le statut d’un IMEI\n2️⃣ Consulter les questions fréquentes\n3️⃣ Comprendre le projet MPIE\n4️⃣ Contacter l’assistance\n5️⃣ Changer de langue\n\nTapez MENU à tout moment pour revenir ici.",
+    menu: "Que souhaitez-vous savoir ?\n\n1️⃣ Vérifier le statut d’un IMEI\n2️⃣ Consulter les questions fréquentes\n3️⃣ Comprendre le projet MPIE\n4️⃣ Contacter l’assistance\n5️⃣ Changer de langue\n\nTapez MENU à tout moment pour revenir ici ou FAQ pour Consulter les questions fréquentes.",
     imei: `📱 Pour vérifier le statut de votre téléphone, utilisez la plateforme officielle MPIE :\n${SITE}\n\nPour trouver votre IMEI, composez *#06# sur votre téléphone. La vérification en ligne est gratuite.`,
     objective: "Le projet MPIE permet de sécuriser les recettes de l’État découlant de l’importation des téléphones.",
-    faqList: "Questions fréquentes :\n\n" + FAQ.map((f, i) => `${i + 1}️⃣ ${f.frQ}`).join("\n\n") + "\n\nEnvoyez votre question ou tapez MENU.",
+    faqList: "Questions fréquentes :\n\n" + FAQ.map((f, i) => `${i + 1}️⃣ ${f.frQ}`).join("\n\n") + "\n\nEnvoyez votre question ou tapez MENU."+ "\n\nTapez le numéro d'une question pour obtenir sa réponse. Vous pouvez en consulter plusieurs à la suite. Tapez MENU pour revenir au menu principal ou FAQ pour Consulter les questions fréquentes.",
     support: "Votre demande nécessite peut-être l’intervention d’un agent MPIE. Souhaitez-vous parler à un agent ? Répondez OUI ou NON.",
     fallback: `Je ne dispose pas encore d’une réponse validée à cette question. Pour éviter de vous donner une information incorrecte, consultez la plateforme officielle MPIE : ${SITE}\n\nSouhaitez-vous parler à un agent MPIE ? Répondez OUI ou NON.`,
-    handoff: "Votre demande est transmise à un agent MPIE. Un agent pourra vous répondre depuis notre service d'assistance.",
+    handoff: "Votre demande est transmise à un agent MPIE. Un agent pourra vous répondre depuis notre service d'assistance.Taper ROBOT pour continuer l'assistance automatique",
     noHandoff: `D'accord. Vous pouvez consulter la plateforme officielle MPIE : ${SITE}\n\nVous pouvez aussi reformuler votre question ou taper MENU.`,
     language: "Langue sélectionnée : français.\n\n"
   },
   en: {
     welcome: "👋 Welcome to MPIE!\n\nI am the virtual assistant for the MPIE project. I can answer general questions and direct you to the official platform.\n\nChoose your language:\n1️⃣ Français\n2️⃣ English",
-    menu: "What would you like to know?\n\n1️⃣ Check an IMEI status\n2️⃣ View frequently asked questions\n3️⃣ Learn about the MPIE project\n4️⃣ Contact support\n5️⃣ Change language\n\nType MENU at any time to return here.",
+    menu: "What would you like to know?\n\n1️⃣ Check an IMEI status\n2️⃣ View frequently asked questions\n3️⃣ Learn about the MPIE project\n4️⃣ Contact support\n5️⃣ Change language\n\nType MENU at any time to return here or FAQ to view frequently asked questions.",
     imei: `📱 To check your phone's status, use the official MPIE platform:\n${SITE}\n\nTo find your IMEI, dial *#06# on your phone. Online verification is free.`,
     objective: "The MPIE project aims to secure State revenue arising from the importation of phones.",
-    faqList: "Frequently asked questions:\n\n" + FAQ.map((f, i) => `${i + 1}️⃣ ${f.enQ}`).join("\n\n") + "\n\nSend your question or type MENU.",
+    faqList: "Frequently asked questions:\n\n" + FAQ.map((f, i) => `${i + 1}️⃣ ${f.enQ}`).join("\n\n") + "\n\nSend your question or type MENU."+ "\n\nEnter the number of a question to get its answer. You can look up several in a row. Type MENU to return to the main menu, or FAQ to view frequently asked questions.",
     support: "Your request may require assistance from an MPIE representative. Would you like to speak to an agent? Reply YES or NO.",
     fallback: `I don't have a validated answer to that question yet. To avoid giving you incorrect information, please visit the official MPIE platform: ${SITE}\n\nWould you like to speak to an MPIE agent? Reply YES or NO.`,
-    handoff: "Your request has been referred to an MPIE agent. An agent will be able to reply through our support service.",
+    handoff: "Your request has been referred to an MPIE agent. An agent will be able to reply through our support service. Type ROBOT to continue with automated assistance",
     noHandoff: `Okay. You can visit the official MPIE platform: ${SITE}\n\nYou can also rephrase your question or type MENU.`,
     language: "Language selected: English.\n\n"
   }
@@ -145,7 +145,7 @@ function processMessage(from, text) {
 	if (["2", "faq", "questions frequentes", "questions fréquentes", "frequently asked questions"].includes(t)) {
 	  s.awaitingFaqChoice = true;
 	  return {
-		text: copy[lang].faqList + "\n\nTapez le numéro d'une question pour obtenir sa réponse. Vous pouvez en consulter plusieurs à la suite. Tapez MENU pour revenir au menu principal.",
+		text: copy[lang].faqList ,
 		handoff: false
 	  };
 	}
