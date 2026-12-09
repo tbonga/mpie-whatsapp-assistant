@@ -2,7 +2,7 @@
 require("dotenv").config();
 const express = require("express");
 const crypto = require("crypto");
-const { replyFor } = require("./bot");
+const { processMessage } = require("./bot");
 
 const app = express();
 
@@ -333,16 +333,21 @@ app.post("/webhook", async (req, res) => {
             continue;
           }
 
-          const answer = replyFor(waId, text);
+			const result = processMessage(waId, text);
 
-          await sendText(waId, answer);
+			await sendText(waId, result.text);
 
-          try {
-            await saveMessage(waId, "bot", answer);
-          } catch (error) {
-            console.error("Saving bot reply failed:", error);
-          }
-        }
+			try {
+			  await saveMessage(waId, "bot", result.text);
+			} catch (error) {
+			  console.error("Saving bot reply failed:", error);
+			}
+
+			if (result.handoff) {
+			  await setMode(waId, "human");
+			  console.log("Automatic agent handoff for:", waId);
+			}
+		}
       }
     }
   } catch (error) {
