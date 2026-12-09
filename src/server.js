@@ -328,10 +328,27 @@ app.post("/webhook", async (req, res) => {
             console.error("Reading conversation mode failed:", error);
           }
 
-          if (mode === "human") {
-            console.log("Agent mode active for:", waId);
-            continue;
-          }
+		  if (mode === "human") {
+		  const command = text.trim()
+			.toLowerCase()
+			.normalize("NFD")
+			.replace(/\p{Diacritic}/gu, "");
+
+		  if (command === "robot" || command === "menu") {
+			await setMode(waId, "bot");
+
+			const result = processMessage(waId, "MENU");
+
+			await sendText(waId, result.text);
+			await saveMessage(waId, "bot", result.text);
+
+			console.log("Robot reactivated by client:", waId);
+		  } else {
+			console.log("Agent mode active for:", waId);
+		  }
+
+		  continue;
+		}
 
 			const result = processMessage(waId, text);
 
