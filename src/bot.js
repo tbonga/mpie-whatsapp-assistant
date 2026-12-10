@@ -12,7 +12,7 @@ const copy = {
     faqList: "Questions fréquentes :\n\n" + FAQ.map((f, i) => `${i + 1}️⃣ ${f.frQ}`).join("\n\n") + "\n\nEnvoyez votre question ou tapez MENU."+ "\n\nTapez le numéro d'une question pour obtenir sa réponse. Vous pouvez en consulter plusieurs à la suite. Tapez MENU pour revenir au menu principal ou FAQ pour Consulter les questions fréquentes.",
     support: "Souhaitez-vous parler à un assistant MPIE ?\n\n1️⃣ Oui, par appel téléphonique 📞\n2️⃣ Oui, par message WhatsApp 💬\n3️⃣ Non, merci.\n\nEnvoyez le numéro de votre choix.",
 	fallback: `Je ne dispose pas encore d’une réponse validée à cette question. Pour éviter de vous donner une information incorrecte, consultez la plateforme officielle MPIE : ${SITE}\n\nSouhaitez-vous parler à un assistant MPIE ?\n\n1️⃣ Oui, par appel téléphonique 📞\n2️⃣ Oui, par message WhatsApp 💬\n3️⃣ Non, merci.\n\nEnvoyez le numéro de votre choix.`,
-	call: "📞 Pour joindre un assistant MPIE par téléphone, cliquez sur ce numéro :\n\nhttps://wa.me/237657635535\n\nOu appelez directement le +237 6 57 63 55 35.",
+	call: "📞 Pour joindre un assistant MPIE par téléphone, cliquez sur ce numéro :\n\n WhatsApp message: https://wa.me/237657635535\n\nOu appelez directement le tel:+237657635535.",
 	handoff: "Votre demande est transmise à un agent MPIE. Un agent pourra vous répondre depuis notre service d'assistance.Taper ROBOT pour continuer l'assistance automatique",
     noHandoff: `D'accord. Vous pouvez consulter la plateforme officielle MPIE : ${SITE}\n\nVous pouvez aussi reformuler votre question ou taper MENU.`,
     language: "Langue sélectionnée : français.\n\n"
@@ -25,7 +25,7 @@ const copy = {
     faqList: "Frequently asked questions:\n\n" + FAQ.map((f, i) => `${i + 1}️⃣ ${f.enQ}`).join("\n\n") + "\n\nSend your question or type MENU."+ "\n\nEnter the number of a question to get its answer. You can look up several in a row. Type MENU to return to the main menu, or FAQ to view frequently asked questions.",
     support: "Would you like to speak to an MPIE assistant?\n\n1️⃣ Yes, by phone call 📞\n2️⃣ Yes, by WhatsApp message 💬\n3️⃣ No, thank you.\n\nSend the number of your choice.",
 	fallback: `I don't have a validated answer to that question yet. To avoid giving you incorrect information, please visit the official MPIE platform: ${SITE}\n\nWould you like to speak to an MPIE assistant?\n\n1️⃣ Yes, by phone call 📞\n2️⃣ Yes, by WhatsApp message 💬\n3️⃣ No, thank you.\n\nSend the number of your choice.`,
-	call: "📞 To reach an MPIE assistant by phone, click on this number:\n\nhttps://wa.me/237657635535\n\nOr call +237 6 57 63 55 35 directly.",
+	call: "📞 To reach an MPIE assistant by phone, click on this number:\n\n WhatsApp message: https://wa.me/237657635535\n\nOr tel:+237657635535 for direct call.",
 	handoff: "Your request has been referred to an MPIE agent. An agent will be able to reply through our support service. Type ROBOT to continue with automated assistance",
     noHandoff: `Okay. You can visit the official MPIE platform: ${SITE}\n\nYou can also rephrase your question or type MENU.`,
     language: "Language selected: English.\n\n"
